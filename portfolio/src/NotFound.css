@@ -1,0 +1,180 @@
+@import url('https://fonts.cdnfonts.com/css/minecraft-4');
+
+.notfound-container {
+  background: radial-gradient(circle at bottom, #000 60%, #111);
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* === Minecraft Text === */
+.minecraft-text {
+  font-family: 'Minecraft', sans-serif;
+  letter-spacing: 4px;
+  font-size: 8rem;
+  color: #00ff80;
+  text-shadow: 4px 4px 0 #000, 6px 6px 10px #00ff80;
+  opacity: 0;
+  transform: scale(0.5);
+  animation: revealText 1s ease-out 3.2s forwards;
+}
+
+/* === Rocket Base === */
+.rocket {
+  position: absolute;
+  top: -100px;
+  left: 10%;
+  width: 60px;
+  height: 140px;
+  background: linear-gradient(to bottom, #e0e0e0, #666);
+  border-radius: 30px 30px 10px 10px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px 2px white;
+  animation: rocketFall 3s ease-in forwards;
+}
+
+/* Rocket Window */
+.rocket .window {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #00bfff, #005);
+  box-shadow: inset 0 0 8px #33d0ff, 0 0 8px #33d0ff;
+}
+
+/* Rocket Flame */
+.rocket .flame {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 30px;
+  background: radial-gradient(circle, orange, red);
+  border-radius: 50%;
+  animation: flameFlicker 0.2s infinite alternate;
+  filter: blur(1px);
+}
+
+/* Smoke Trail */
+.rocket .smoke {
+  position: absolute;
+  bottom: -50px;
+  left: 45%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(200, 200, 200, 0.3);
+  animation: smokeTrail 3s ease-in forwards;
+}
+
+/* Explosion */
+.explosion {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  bottom: 20%;
+  background: radial-gradient(circle, orange, red, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0);
+  animation: explode 1s ease-out 2.8s forwards;
+}
+
+/* Go Home Button */
+.home-btn {
+  background-color: #00ff80;
+  color: #000;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-family: 'Minecraft', sans-serif;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: background-color 0.3s;
+  opacity: 0;
+  animation: fadeIn 1s ease-out 4s forwards;
+}
+.home-btn:hover {
+  background-color: #5effa1;
+}
+
+/* === Animations === */
+
+/* Falling rocket */
+@keyframes rocketFall {
+  0% {
+    transform: translate(0, 0) rotate(45deg);
+  }
+  80% {
+    transform: translate(350px, 450px) rotate(85deg);
+  }
+  100% {
+    transform: translate(360px, 460px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Flame flicker */
+@keyframes flameFlicker {
+  0% {
+    transform: translateX(-50%) scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scaleY(1.5);
+    opacity: 0.6;
+  }
+}
+
+/* Smoke trail expanding */
+@keyframes smokeTrail {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(200px) scale(5);
+  }
+}
+
+/* Explosion burst */
+@keyframes explode {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(4);
+    opacity: 1;
+    box-shadow: 0 0 60px 25px orange;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* Reveal 404 text */
+@keyframes revealText {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fade-in home button */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
